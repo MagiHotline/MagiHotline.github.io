@@ -6,16 +6,17 @@ import ThemeIcon from "../components/ThemeIcon.astro";
 interface Props {
   title?: string;
   description?: string;
+  prose?: boolean;
   frontmatter?: {
     title?: string;
     description?: string;
   };
 }
 
-const { frontmatter, title, description } = Astro.props;
+const { frontmatter, title, description, prose = true } = Astro.props;
 
-const pageTitle = frontmatter?.title || title || "about@sh";
-const pageDesc = frontmatter?.description || description || "magi / sh about";
+const pageTitle = frontmatter?.title || title || "magi";
+const pageDesc = frontmatter?.description || description || "magi";
 ---
 
 <!doctype html>
@@ -42,16 +43,13 @@ const pageDesc = frontmatter?.description || description || "magi / sh about";
     </script>
   </head>
   <body>
-    <!-- Minimal Header with /sh and hotline navigation -->
+    <!-- Minimal Header -->
     <header class="sh-header">
       <div class="header-inner sh-layout-nav">
-        <a href="/sh" class="back-link">
+        <a href="/" class="back-link">
           &larr; home
         </a>
         <div class="header-right-group">
-          <a href="/" class="back-link hotline-link">
-            to the hotline &rarr;
-          </a>
           <ThemeIcon />
         </div>
       </div>
@@ -59,17 +57,19 @@ const pageDesc = frontmatter?.description || description || "magi / sh about";
 
     <!-- Main Container -->
     <main class="sh-container">
-      <article class="sh-prose">
+      {prose ? (
+        <article class="sh-prose">
+          <slot />
+        </article>
+      ) : (
         <slot />
-      </article>
+      )}
 
       <!-- Minimal footer -->
       <footer class="sh-footer">
         <span>magi &copy; 2026</span>
         <span>&bull;</span>
-        <a href="/sh">return to /sh</a>
-        <span>&bull;</span>
-        <a href="/">main hotline</a>
+        <a href="/">return home</a>
       </footer>
     </main>
   </body>

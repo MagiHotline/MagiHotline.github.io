@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/ShLayout.astro
-title: "about@sh"
-description: "about@sh dossier"
+title: "About"
+description: "My background, what I use, etc."
 ---
 
 ## About Me

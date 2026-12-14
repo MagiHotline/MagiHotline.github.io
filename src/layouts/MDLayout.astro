@@ -1,173 +1,277 @@
 ---
+import "../styles/sh.css";
 import ThemeIcon from "../components/ThemeIcon.astro";
-import Layout from "./Layout.astro";
+
 const { frontmatter } = Astro.props;
 ---
 
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{frontmatter.title}</title>
     <meta name="description" content={frontmatter.description} />
-    <script>
-      // @ts-nocheck
+    <link rel="icon" type="image/svg+xml" href="/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      const savedTheme = typeof localStorage !== "undefined" && localStorage.getItem("theme");
+      if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    </script>
+    <script is:inline>
       window.MathJax = {
         tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
         svg: { fontCache: 'global' }
       };
     </script>
-    <script async src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script is:inline async src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script is:inline async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   </head>
-  <body class="md-layout-body">
-    <ThemeIcon />
-    
-    <header class="post-header">
-        <h1>{frontmatter.title}</h1>
-        <p class="post-meta">{frontmatter.pubDate.toString().slice(0, 10)}</p>
-        <p class="post-meta"><em>{frontmatter.description}</em></p>
+  <body>
+    <header class="sh-header">
+      <div class="header-inner">
+        <a href="/blog" class="back-link">
+          &larr; blog
+        </a>
+        <ThemeIcon />
+      </div>
     </header>
-    
-    <div class="post-content">
+
+    <main class="sh-container">
+      <header class="post-header">
+        <h1>{frontmatter.title}</h1>
+        <p class="post-date">{frontmatter.pubDate.toString().slice(0, 10)}</p>
+        <p class="post-desc"><em>{frontmatter.description}</em></p>
+      </header>
+
+      <article class="sh-prose post-content">
         <slot />
-    </div>
-    
-    <a href="/blog" class="read" style="margin-top: 2rem; display: block;">Back to blog</a>
-    
-    <div style="margin-top: 3rem;">
-        <script src="https://giscus.app/client.js"
-                data-repo="MagiHotline/MagiHotline.github.io"
-                data-repo-id="R_kgDOMgECcA"
-                data-category="General"
-                data-category-id="DIC_kwDOMgECcM4C4AAj"
-                data-mapping="pathname"
-                data-strict="0"
-                data-reactions-enabled="1"
-                data-emit-metadata="1"
-                data-input-position="top"
-                data-theme="preferred_color_scheme"
-                data-lang="en"
-                data-loading="lazy"
-                crossorigin="anonymous"
-                async>
-        </script>
-    </div>
+      </article>
+
+      <a href="/blog" class="back-link">
+        &larr; back to blog
+      </a>
+
+      <div class="giscus-wrapper">
+        <script
+          is:inline
+          src="https://giscus.app/client.js"
+          data-repo="MagiHotline/MagiHotline.github.io"
+          data-repo-id="R_kgDOMgECcA"
+          data-category="General"
+          data-category-id="DIC_kwDOMgECcM4C4AAj"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="1"
+          data-input-position="top"
+          data-theme="preferred_color_scheme"
+          data-lang="en"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async
+        ></script>
+      </div>
+
+      <footer class="sh-footer">
+        <span>magi &copy; 2026</span>
+        <span>&bull;</span>
+        <a href="/">return home</a>
+      </footer>
+    </main>
   </body>
 </html>
 
 <style is:global>
-html {
-    font-family: Verdana, Menlo, Monaco, Lucida Console, Courier New, Courier, monospace;
-    background: #fff;
-    letter-spacing: -0.025rem;
-    overflow-x: hidden;
-}
+  .post-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 1.2rem;
+  }
 
-html.dark {
-    background-color: #1c1a1a;
-    color: #fff;
-}
+  .post-header h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--main-title);
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin: 0;
+  }
 
-body.md-layout-body {
-    margin: 0 auto;
-    width: 100%;
-    max-width: 90ch;
-    padding: 1rem;
-    line-height: 1.5;
-}
+  .post-date {
+    font-family: "Inconsolata", monospace;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    margin: 0;
+  }
 
-* {
-    box-sizing: border-box;
-}
-
-.post-header h1 {
-    font-size: 2rem;
-    margin: 1rem 0 0.2rem 0;
-}
-
-.post-header .post-meta {
-    margin: 0.2rem 0;
+  .post-desc {
     font-size: 1rem;
-    color: #666;
-}
-
-.dark .post-header .post-meta {
-    color: #aaa;
-}
-
-.post-content a {
-    color: #4183c4;
-}
-
-.post-content p {
-    margin: 1rem 0;
-    font-size: 1.2rem;
-}
-
-.post-content h1 {
-    margin: 1rem 0;
-    font-size: 2rem;
-}
-
-.post-content h2 {
-    margin: 1rem 0;
-    font-size: 1.5rem;
-}
-
-.post-content h3 {
-    margin: 1rem 0;
-    font-size: 1rem;
-}
-
-.post-content ul, .post-content ol {
-    margin: 1rem 0;
-    padding-left: 2rem;
-    font-size: 1rem;
-}
-
-.post-content ul {
-    list-style-type: disc;
-}
-
-.post-content ol {
-    list-style-type: decimal;
-}
-
-.post-content ul ul, .post-content ol ol {
-    margin: 0.5rem 0 0.5rem 1.5rem;
-}
-
-.post-content ul ul {
-    list-style-type: circle;
-}
-
-.post-content li {
-    margin-bottom: 0.5rem;
-    font-size: 1.1rem;
+    color: var(--text-muted);
     line-height: 1.6;
-}
+    margin: 0;
+  }
 
-.post-content blockquote {
-  padding: 0 1em;
-  color: #5CB685;
-  border-left: 0.25em solid #d0d7de;
-  margin-top: 2em;
-  margin-bottom: 2em;
-}
+  .giscus-wrapper {
+    margin-top: 1rem;
+  }
 
-@media (max-width: 600px) {
-    .post-content h1 {
-        font-size: 1.8rem;
-    }
-    .post-content h2 {
-        font-size: 1.5rem;
-    }
-    .post-content p, .post-content li {
-        font-size: 1.05rem;
-    }
-    .post-content img, .post-content svg, .post-content canvas {
-        max-width: 100%;
-        height: auto;
-    }
-}
+  .sh-prose {
+    color: var(--text-main);
+    line-height: 1.7;
+  }
+
+  .sh-prose h1 {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--main-title);
+    margin: 2rem 0 1rem 0;
+    letter-spacing: -0.02em;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 0.4rem;
+  }
+
+  .sh-prose h2 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--accent-emerald);
+    margin: 2rem 0 0.8rem 0;
+    letter-spacing: -0.01em;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 0.4rem;
+  }
+
+  .sh-prose h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--accent-green);
+    margin: 1.4rem 0 0.4rem 0;
+  }
+
+  .sh-prose h4 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent-teal);
+    margin: 1.2rem 0 0.3rem 0;
+  }
+
+  .sh-prose p {
+    font-size: 1.05rem;
+    color: var(--text-main);
+    margin: 0.8rem 0 1.2rem 0;
+    line-height: 1.7;
+  }
+
+  .sh-prose a {
+    color: var(--accent-emerald);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.15s ease;
+  }
+
+  .sh-prose a:hover {
+    color: var(--text-main);
+  }
+
+  .sh-prose ul {
+    list-style-type: disc !important;
+    margin: 1rem 0 1.5rem 0;
+    padding-left: 1.8rem !important;
+  }
+
+  .sh-prose ol {
+    list-style-type: decimal !important;
+    margin: 1rem 0 1.5rem 0;
+    padding-left: 1.8rem !important;
+  }
+
+  .sh-prose ul ul {
+    list-style-type: circle !important;
+    margin: 0.4rem 0 0.4rem 0;
+    padding-left: 1.5rem !important;
+  }
+
+  .sh-prose ol ol {
+    list-style-type: lower-roman !important;
+    margin: 0.4rem 0 0.4rem 0;
+    padding-left: 1.5rem !important;
+  }
+
+  .sh-prose li {
+    display: list-item !important;
+    font-size: 1.05rem;
+    margin-bottom: 0.45rem;
+    line-height: 1.65;
+    color: var(--text-main);
+  }
+
+  .sh-prose li::marker {
+    color: var(--accent-emerald);
+  }
+
+  .sh-prose blockquote {
+    border-left: 3px solid var(--accent-green);
+    background-color: var(--card-bg);
+    padding: 12px 16px;
+    margin: 1.4rem 0;
+    border-radius: 0 4px 4px 0;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .sh-prose blockquote p {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  .sh-prose code {
+    background-color: var(--btn-bg);
+    border: 1px solid var(--border-subtle);
+    color: var(--accent-peach);
+    font-family: "Inconsolata", monospace;
+    font-size: 0.9em;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .sh-prose pre {
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 16px;
+    margin: 1.4rem 0;
+    overflow-x: auto;
+  }
+
+  .sh-prose pre code {
+    background-color: transparent !important;
+    border: none;
+    padding: 0;
+    color: var(--text-main);
+    font-size: 0.95rem;
+  }
+
+  .sh-prose img,
+  .sh-prose svg,
+  .sh-prose canvas {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .sh-prose hr {
+    border: none;
+    border-top: 1px solid var(--border-subtle);
+    margin: 2rem 0;
+  }
 </style>

@@ -1,81 +1,208 @@
 ---
-import Layout from "../layouts/Layout.astro";
-const pageTitle = "Blog";
+import ShLayout from "../layouts/ShLayout.astro";
 
-const posts = await Astro.glob("./posts/*.md");
+interface PostFrontmatter {
+  title: string;
+  pubDate: string | Date;
+  description: string;
+  tags?: string[];
+}
+
+interface MarkdownPost {
+  url: string;
+  frontmatter: PostFrontmatter;
+}
+
+const postModules = import.meta.glob<MarkdownPost>("./posts/*.md", { eager: true });
+const posts = Object.values(postModules).sort(
+  (a, b) =>
+    new Date(b.frontmatter.pubDate).getTime() -
+    new Date(a.frontmatter.pubDate).getTime()
+);
 ---
 
-<Layout pageTitle={pageTitle}>
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const buttons = document.querySelectorAll<HTMLElement>("nav.blog button");
-            const posts = document.querySelectorAll<HTMLElement>(".post-wrapper");
+<ShLayout title="Blog" description="My very own personal unbiased thoughts." prose={false}>
+  <section class="blog-section">
+    <h1 class="sh-page-title">Blog</h1>
 
-            buttons.forEach(button => {
-                button.addEventListener("click", () => {
-                    buttons.forEach(btn => btn.classList.remove("active"));
-                    button.classList.add("active");
+    <nav class="blog" aria-label="Blog categories">
+      <button class="blog active" data-filter="all">All</button>
+      <button class="blog" data-filter="misc">Misc</button>
+      <button class="blog" data-filter="cs">CS</button>
+      <button class="blog" data-filter="math">Math</button>
+      <button class="blog" data-filter="nerdy">Nerdy</button>
+    </nav>
 
-                    const filter = button.dataset.filter;
-
-                    posts.forEach(post => {
-                        const tagsStr = post.dataset.tags || "";
-                        const tags = tagsStr.toLowerCase().split(",").map((t: string) => t.trim());
-                        
-                        let shouldShow = false;
-                        
-                        if (filter === "all") {
-                            shouldShow = true;
-                        } else if (filter === "cs") {
-                            shouldShow = tags.includes("computerscience") || tags.includes("cs");
-                        } else if (filter === "math") {
-                            shouldShow = tags.includes("math") || tags.includes("physics");
-                        } else if (filter === "nerdy") {
-                            shouldShow = tags.includes("nerd") || tags.includes("quantumcomputing") || tags.includes("nerdy");
-                        } else if (filter === "misc") {
-                            shouldShow = tags.includes("misc") || tags.includes("astro") || tags.includes("blogging") || tags.includes("learning in public") || tags.includes("thoughts");
-                        }
-
-                        if (shouldShow) {
-                            post.style.display = "block";
-                        } else {
-                            post.style.display = "none";
-                        }
-                    });
-                });
-            });
-        });
-    </script>
-    <div id="content">
-        <section id="blog">
-            <section class="main">
-                <h2 class="main">Blogs</h2>
-                <nav class="blog">
-                    <button class="blog active" data-filter="all"> All </button>
-                    <button class="blog" data-filter="misc"> Misc </button>
-                    <button class="blog" data-filter="cs"> CS </button>
-                    <button class="blog" data-filter="math"> Math </button>
-                    <button class="blog" data-filter="nerdy"> Nerdy </button>
-                </nav>
-                <div id="postsContainer">
-                { posts
-                  .sort((a, b) => new Date(b.frontmatter.pubDate).getTime() - (new Date(a.frontmatter.pubDate)).getTime())
-                  .map(post =>
-                    <div class="post-wrapper" data-tags={(post.frontmatter.tags || []).join(",")}>
-                        <article class="blog">
-                            <a href={post.url} class="blog">{post.frontmatter.title}</a>
-                            <div class="date">Written on {post.frontmatter.pubDate.toString().slice(0, 10)}</div>
-                            <div class="entry">
-                                <p>
-                                    {post.frontmatter.description}
-                                </p>
-                            </div>
-                            <a href={post.url} class="read">read more</a>
-                        </article>
-                    </div>
-                )}
-                </div>
-            </section>
-        </section>
+    <div id="postsContainer" class="posts-list">
+      {posts.map((post) => (
+        <div class="post-wrapper" data-tags={(post.frontmatter.tags || []).join(",")}>
+          <article class="blog">
+            <a href={post.url} class="blog">{post.frontmatter.title}</a>
+            <div class="date">
+              Written on {post.frontmatter.pubDate.toString().slice(0, 10)}
+            </div>
+            <div class="entry">
+              <p>{post.frontmatter.description}</p>
+            </div>
+            <a href={post.url} class="read">read more &rarr;</a>
+          </article>
+        </div>
+      ))}
     </div>
-</Layout>
+  </section>
+</ShLayout>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const buttons = document.querySelectorAll<HTMLElement>("nav.blog button");
+    const posts = document.querySelectorAll<HTMLElement>(".post-wrapper");
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        buttons.forEach((btn) => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        const filter = button.dataset.filter;
+
+        posts.forEach((post) => {
+          const tagsStr = post.dataset.tags || "";
+          const tags = tagsStr
+            .toLowerCase()
+            .split(",")
+            .map((t: string) => t.trim());
+
+          let shouldShow = false;
+
+          if (filter === "all") {
+            shouldShow = true;
+          } else if (filter === "cs") {
+            shouldShow = tags.includes("computerscience") || tags.includes("cs");
+          } else if (filter === "math") {
+            shouldShow = tags.includes("math") || tags.includes("physics");
+          } else if (filter === "nerdy") {
+            shouldShow =
+              tags.includes("nerd") ||
+              tags.includes("quantumcomputing") ||
+              tags.includes("nerdy");
+          } else if (filter === "misc") {
+            shouldShow =
+              tags.includes("misc") ||
+              tags.includes("astro") ||
+              tags.includes("blogging") ||
+              tags.includes("learning in public") ||
+              tags.includes("thoughts");
+          }
+
+          post.style.display = shouldShow ? "block" : "none";
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  .blog-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  nav.blog {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  button.blog {
+    font-family: "Inconsolata", monospace;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--btn-bg);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  button.blog:hover {
+    background-color: var(--btn-bg-hover);
+    color: var(--text-main);
+    border-color: var(--border-bright);
+  }
+
+  button.blog.active {
+    background-color: var(--card-bg);
+    color: var(--accent-emerald);
+    border-color: var(--accent-emerald);
+  }
+
+  .posts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  article.blog {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 20px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    background-color: var(--card-bg);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  article.blog:hover {
+    border-color: var(--accent-emerald);
+    background-color: var(--card-bg-hover);
+  }
+
+  article.blog a.blog {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--main-title);
+    text-decoration: none;
+    width: fit-content;
+    transition: color 0.15s ease;
+  }
+
+  article.blog a.blog:hover {
+    color: var(--accent-emerald);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .date {
+    font-family: "Inconsolata", monospace;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+
+  .entry p {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  a.read {
+    font-family: "Inconsolata", monospace;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent-emerald);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    width: fit-content;
+    margin-top: 2px;
+    transition: color 0.15s ease;
+  }
+
+  a.read:hover {
+    color: var(--text-main);
+  }
+</style>
