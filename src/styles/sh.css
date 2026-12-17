@@ -333,7 +333,7 @@ ul.about-text {
 .matrix-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 3px;
+  gap: 0;
   align-items: center;
 }
 
