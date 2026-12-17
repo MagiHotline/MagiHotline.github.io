@@ -146,7 +146,18 @@ const badges = Object.entries(badgeFiles).map(([path, mod]) => {
           <br/><br/>
           If you want to contact me, I am mostly active on <a href="https://x.com/hotlinemagi">X</a>
           (even though I want to find an alternative) and on <a href="https://discord.com/users/magidoof">Discord</a>.
+          Here it's currently <a href="https://www.timeanddate.com/time/zone/italy/rome"><span id="time"></span></a>.
         </p>
+        <script>
+          const now = new Date();
+          const time = document.getElementById("time");
+          if (time) {
+            time.textContent = now.toLocaleString("en-IT", {
+              timeZone: "Europe/Rome",
+              timeStyle: "short",
+            });
+          }
+       </script>
       </section>
 
       <!-- Navigation List -->
