@@ -258,6 +258,12 @@ a {
   text-align: justify;
 }
 
+ul.about-text {
+  list-style-type: disc;
+  padding-left: 1.4rem;
+  margin-top: 0.5rem;
+}
+
 .about-text a {
   color: var(--accent-emerald);
   text-decoration: underline;
@@ -272,6 +278,7 @@ a {
 /* Simple Unordered Navigation List */
 .links-section {
   width: 100%;
+  margin-top: -1rem;
 }
 
 .sh-links-list {
