@@ -6,7 +6,7 @@ description: "My background, what I use, etc."
 
 ## About Me
 
-Woah, you really know something about me. Well then, you are welcome. Here, take a seat. I'm Paolo, also called
+Woah, you really want to know something about me. Here, take a seat. I'm Paolo, also called
 Magi by almost everyone who I have met online but also by some IRL. I'm now 22 years old and I am currently
 studying Computer Science and Engineering here in Italy (where I also live). I have been navigating the internet
 for years now and I have been in the most weird and strange places. This experience, in a way or another, forged me
