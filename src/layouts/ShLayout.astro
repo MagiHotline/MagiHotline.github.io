@@ -6,14 +6,13 @@ import ThemeIcon from "../components/ThemeIcon.astro";
 interface Props {
   title?: string;
   description?: string;
-  prose?: boolean;
   frontmatter?: {
     title?: string;
     description?: string;
   };
 }
 
-const { frontmatter, title, description, prose = true } = Astro.props;
+const { frontmatter, title, description } = Astro.props;
 
 const pageTitle = frontmatter?.title || title || "magi";
 const pageDesc = frontmatter?.description || description || "magi";
@@ -57,13 +56,9 @@ const pageDesc = frontmatter?.description || description || "magi";
 
     <!-- Main Container -->
     <main class="sh-container">
-      {prose ? (
-        <article class="sh-prose">
-          <slot />
-        </article>
-      ) : (
+      <article class="sh-prose">
         <slot />
-      )}
+      </article>
 
       <!-- Minimal footer -->
       <footer class="sh-footer">

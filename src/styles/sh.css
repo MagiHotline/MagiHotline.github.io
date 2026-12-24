@@ -143,17 +143,6 @@ a {
   letter-spacing: 0.02em;
 }
 
-.sh-page-title {
-  font-size: 2.2rem;
-  font-weight: 800;
-  color: var(--main-title);
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-  border-bottom: 1px solid var(--border-subtle);
-  padding-bottom: 0.6rem;
-  margin: 0;
-}
-
 /* Theme Toggle Button in Header */
 .sh-header #themeToggle {
   margin-top: 0;
