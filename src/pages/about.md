@@ -73,9 +73,7 @@ I rarely use and prefere not to use:
 I have expertise in:
 
 - HTML, CSS for Web
-- LateX for taking notes
-
-And now I am trying to learn typst.
+- LateX, Typst for taking notes
 
 ## IDEs
 
